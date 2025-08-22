@@ -1,0 +1,95 @@
+@charset "UTF-8";
+
+/*---------Importación de fuentes de marca---------*/
+@font-face {
+  font-family: "Berlin Sans FB Demi";
+  src: url("/fonts/Berlin Sans FB Demi Bold.ttf") format("truetype");
+  font-weight: normal;
+}
+@font-face {
+  font-family: "Eras Medium ITC";
+  src: url("/fonts/ITC Eras Medium.otf") format("truetype");
+  font-weight: normal;
+}
+@font-face {
+  font-family: "Century Gothic";
+  src: url("/fonts/Century Gothic Regular.ttf") format("truetype");
+  font-weight: normal;
+}
+
+/*---------Generalidades---------*/
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  color: black;
+  font-family: "Arial", sans-serif;
+}
+
+/*---------NavBar---------*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #00976C;
+  color: white !important;
+}
+
+.logo {
+  font-family: "Eras Medium ITC", "Arial";
+  font-size: 30px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links a {
+  font-family: "Century Gothic", "Arial";
+  color: white !important;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #7F4F00 !important;
+}
+
+/*---------CartWidget---------*/
+.cart-widget {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cart-icon {
+  width: 40px;
+  height: auto;
+}
+
+.cart-count {
+  font-family: "Century Gothic", "Arial";
+  margin-left: 5px;
+  font-weight: normal;
+}
+
+/*---------ItemListContainer---------*/
+.item-list-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.item-list-container h2 {
+  font-family: "Century Gothic", "Arial";
+  color: #7F4F00;
+  font-weight: bold;
+}
+
+.item-list-container p {
+  font-family: "Century Gothic", "Arial";
+  color: #7F4F00;
+  font-weight: bold;
+}
