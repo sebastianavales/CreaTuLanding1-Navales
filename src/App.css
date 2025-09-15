@@ -6,11 +6,13 @@
   src: url("/fonts/Berlin Sans FB Demi Bold.ttf") format("truetype");
   font-weight: normal;
 }
+
 @font-face {
   font-family: "Eras Medium ITC";
   src: url("/fonts/ITC Eras Medium.otf") format("truetype");
   font-weight: normal;
 }
+
 @font-face {
   font-family: "Century Gothic";
   src: url("/fonts/Century Gothic Regular.ttf") format("truetype");
@@ -30,39 +32,56 @@ body {
 
 /*---------NavBar---------*/
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  background-color: #00976C;
+  background-color: #00976C !important;
   color: white !important;
 }
 
 .logo {
-  font-family: "Eras Medium ITC", "Arial";
-  font-size: 30px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 15px;
+  font-family: "Eras Medium ITC", "Arial" !important;
+  font-size: 30px !important;
+  color: white !important;
 }
 
 .nav-links a {
-  font-family: "Century Gothic", "Arial";
+  font-family: "Century Gothic", "Arial" !important;
   color: white !important;
-  text-decoration: none;
 }
 
 .nav-links a:hover {
+  color: white !important;
+  background-color: #7F4F00 !important;
+}
+
+.dropdown-menu .dropdown-item {
   color: #7F4F00 !important;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: #7F4F00 !important;
+  color: #fff !important;
+}
+
+.custom-toggler {
+  border: none !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+.custom-toggler:focus,
+.custom-toggler:active {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /*---------CartWidget---------*/
 .cart-widget {
+  background: transparent !important;
+  border: none !important;
   display: flex;
   align-items: center;
-  cursor: pointer;
+  gap: 5px;
+  padding: 0;
 }
 
 .cart-icon {
@@ -71,9 +90,11 @@ body {
 }
 
 .cart-count {
-  font-family: "Century Gothic", "Arial";
-  margin-left: 5px;
-  font-weight: normal;
+  background-color: #7F4F00 !important;
+  color: white !important;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  padding: 5px 8px;
 }
 
 /*---------ItemListContainer---------*/
@@ -82,14 +103,131 @@ body {
   padding: 20px;
 }
 
-.item-list-container h2 {
-  font-family: "Century Gothic", "Arial";
-  color: #7F4F00;
-  font-weight: bold;
+.item-title {
+  font-family: "Century Gothic", "Arial" !important;
+  color: #7F4F00 !important;
+  font-weight: bold !important;
 }
 
-.item-list-container p {
+.item-category {
   font-family: "Century Gothic", "Arial";
-  color: #7F4F00;
+  color: #00976C;
+}
+
+.item-button {
+  font-family: "Century Gothic", "Arial" !important;
+  font-weight: bold !important;
+  color: white !important;
+  background-color: #7F4F00 !important;
+  border-color: #7F4F00 !important;
+}
+
+/*---------ItemDetailContainer---------*/
+.item-detail-container {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.info-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+.item-title {
+  text-align: center;
+  font-family: "Century Gothic", "Arial";
+  font-size: 1.8rem;
   font-weight: bold;
+  color: #7F4F00;
+}
+
+.item-price {
+  text-align: center;
+  font-family: "Century Gothic", "Arial";
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #7F4F00;
+  margin: 0;
+}
+
+.item-description {
+  text-align: justify;
+  font-family: "Century Gothic", "Arial";
+  font-size: 1rem;
+  color: #00976C;
+  line-height: 1.4;
+}
+
+/*---------Counter---------*/
+.counter-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter-value {
+  font-family: "Century Gothic", "Arial";
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #7F4F00;
+  min-width: 40px;
+  text-align: center;
+  margin: 0;
+}
+
+.btn-counter {
+  background-color: #00976C !important;
+  border: none !important;
+  color: white !important;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle;
+}
+
+.btn-add-cart {
+  background-color: #00976C !important;
+  border: none !important;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+/*---------WithLoading---------*/
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.loading-container .spinner-border {
+  width: 5rem;
+  height: 5rem;
 }

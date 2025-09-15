@@ -1,13 +1,19 @@
 import "./App.css";
-import NavBar from "./components/NavBar";
+import NavBarContainer from "./components/NavBarContainer";
 import ItemListContainer from "./components/ItemListContainer";
+import ItemDetailContainer from "./components/ItemDetailContainer";
+import { BrowserRouter, Routes, Route } from "react-router";
 
 function App() {
   return (
-    <>
-      <NavBar />
-      <ItemListContainer bienvenida="¡Bienvenido a Juincanat!" />
-    </>
+    <BrowserRouter>
+      <NavBarContainer />
+      <Routes>
+        <Route path="/" element={<ItemListContainer />} />
+        <Route path="/category/:id" element={<ItemListContainer />} />
+        <Route path="/item/:id" element={<ItemDetailContainer />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
