@@ -4,11 +4,13 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { serverTimestamp } from "firebase/firestore";
 import { createOrder } from "../firebase/db";
+import { useNavigate } from "react-router";
 
 function Checkout() {
-  const { getTotal, cart } = useContext(CartContext);
+  const { getTotal, cart, clearCart } = useContext(CartContext);
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
@@ -22,12 +24,18 @@ function Checkout() {
       date: serverTimestamp(),
     };
 
-    createOrder(order);
+    const ok = await createOrder(order);
+
+    if (ok) {
+      navigate("/");
+      clearCart();
+    }
   };
 
   return (
-    <div className="d-flex justify-content-center mt-5">
-      <Form className="w-50" onSubmit={handleSubmit}>
+    <div className="d-flex flex-column align-items-center mt-5">
+      <h1 className="titulo-carrito mb-4">Finaliza tu compra</h1>
+      <Form className="custom-form w-50" onSubmit={handleSubmit}>
         <Form.Group className="mb-3" controlId="email">
           <Form.Label>Correo Electrónico</Form.Label>
           <Form.Control
@@ -50,10 +58,10 @@ function Checkout() {
             required
           />
         </Form.Group>
-
-        <Button variant="primary" type="submit">
-          Enviar 📤
-        </Button>
+        
+        <div className="contenedor-boton">
+            <Button className="btn-submit" type="submit">Enviar 📤</Button>
+        </div>
       </Form>
     </div>
   );

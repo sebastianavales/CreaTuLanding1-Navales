@@ -1,14 +1,22 @@
 import { CartContext } from "./CartContext";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 function CartProvider ({ children }) {
     const [cart,setCart] = useState([])
 
     const addToCart = item => {
         if (cart.some(prod => prod.id === item.id)) {
+            toast.error("El producto ya se encuentra en el carrito");
             return
         }
         setCart([...cart, item])
+        toast.success("Producto agregado al carrito");
+    }
+
+    const deleteItem = (id) => {
+        const updatedCart = cart.filter(item => item.id !== id)
+        setCart(updatedCart)
     }
 
     const getQuantity = () => {
@@ -25,8 +33,30 @@ function CartProvider ({ children }) {
         return total
     }
 
+    const clearCart = () => setCart([])
+
+    const aumentarCantidad = (id) => {
+        const carritoActualizado = cart.map(item => {
+            if (item.id === id) {
+                return {...item, count: item.count + 1}
+            }
+            return item
+        })
+        setCart(carritoActualizado)
+    }
+
+    const disminuirCantidad = (id) => {
+        const carritoActualizado = cart.map(item => {
+            if (item.id === id && item.count > 1) {
+                return { ...item, count: item.count - 1 };
+            }
+            return item;
+        });
+        setCart(carritoActualizado);
+    };
+
     return(
-        <CartContext.Provider value={{ addToCart, getQuantity, cart, getTotal}}>
+        <CartContext.Provider value={{ addToCart, deleteItem, getQuantity, cart, getTotal, clearCart, aumentarCantidad, disminuirCantidad}}>
             {children}
         </CartContext.Provider>
     )

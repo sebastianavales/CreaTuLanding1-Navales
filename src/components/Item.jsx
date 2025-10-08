@@ -12,6 +12,7 @@ function Item({ item }) {
         <Card.Img variant="top" src={item.image} />
         <Card.Body>
           <Card.Title className="item-title">{item.name}</Card.Title>
+          <Card.Text className="item-title  fs-6">${item.price}</Card.Text>
           <Card.Text className="item-category">{item.category}</Card.Text>
           <Button
             className="item-button"

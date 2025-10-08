@@ -26,6 +26,7 @@ Toda la información de productos y órdenes se gestiona mediante **Firebase Fir
 | **Bootstrap** | ^5.3.8 | Framework CSS para diseño y estilos responsivos. | [Bootstrap Docs](https://getbootstrap.com/docs/5.3/getting-started/introduction/) |
 | **React Bootstrap** | ^2.10.10 | Componentes de Bootstrap adaptados para React. | [React Bootstrap Docs](https://react-bootstrap.netlify.app/docs/getting-started/introduction) |
 | **Firebase** | ^12.3.0 | Backend para la gestión de base de datos (Firestore) y almacenamiento de órdenes. | [Firebase Docs](https://firebase.google.com/docs) |
+| **React Hot Toast** | ^2.6.0 | Librería para mostrar notificaciones y alertas interactivas en la interfaz. | [React Hot Toast Docs](https://react-hot-toast.com/docs) |
 
 ---
 

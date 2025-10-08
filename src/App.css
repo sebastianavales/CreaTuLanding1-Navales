@@ -211,6 +211,7 @@ body {
 }
 
 .btn-add-cart {
+  font-family: "Century Gothic", "Arial" !important;
   background-color: #00976C !important;
   border: none !important;
   padding: 10px 20px;
@@ -241,6 +242,61 @@ body {
   font-weight: bold !important;
 }
 
+.item-name {
+  flex: 1;
+  word-break: break-word;
+}
+
+.botones-acciones {
+  min-width: 150px;
+  justify-content: flex-end;
+}
+
+.btn-delete {
+  margin-left: 12px;
+}
+
+.botones-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cantidad-display {
+  color: #00976C !important;
+  display: inline-block;
+  width: 32px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.btn-cantidad {
+  background-color: #00976C !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-family: "Century Gothic", "Arial";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn-cantidad:hover {
+  background-color: #a16500 !important;
+  transform: translateY(-1px);
+}
+
+.btn-cantidad:disabled {
+  background-color: #ccc !important;
+  color: #666 !important;
+  cursor: not-allowed;
+}
+
 .total-carrito {
   font-family: "Century Gothic", "Arial" !important;
   color: #7F4F00 !important;
@@ -255,6 +311,25 @@ body {
   font-weight: bold !important;
 }
 
+.boton-carrito-2 {
+  font-family: "Century Gothic", "Arial" !important;
+  background-color: #00976C !important;
+  border-color: #00976C !important;
+  color: white !important;
+  font-weight: bold !important;
+}
+
+.lista-carrito .btn-danger {
+  background-color: #b71c1c !important;
+  border: none !important;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.lista-carrito .btn-danger:hover {
+  background-color: #e53935 !important;
+}
+
 /*---------WithLoading---------*/
 .loading-container {
   display: flex;
@@ -266,4 +341,64 @@ body {
 .loading-container .spinner-border {
   width: 5rem;
   height: 5rem;
+}
+
+/*---------BtnBack---------*/
+.btn-back {
+  font-family: "Century Gothic", "Arial" !important;
+  width: 120px;
+  margin: 80px auto 0 auto;
+  display: block;
+  background-color: #7F4F00 !important;
+  border-color: #7F4F00 !important;
+}
+
+/*---------Checkout---------*/
+.custom-form {
+  background-color: #fffaf2; /* tono cálido claro */
+  border: 1px solid #e0c9a6;
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: "Century Gothic", "Arial";
+}
+
+.custom-form label {
+  font-weight: 600;
+  color: #7f4f00;
+  margin-bottom: 6px;
+}
+
+.custom-form input {
+  border-radius: 10px;
+  border: 1px solid #d1b58a;
+  padding: 10px 14px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.custom-form input:focus {
+  outline: none;
+  border-color: #7f4f00;
+  box-shadow: 0 0 0 0.2rem rgba(127, 79, 0, 0.25);
+}
+
+.contenedor-boton {
+  text-align: center;
+}
+
+.btn-submit {
+  background-color: #7f4f00 !important;
+  border: none !important;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-family: "Century Gothic", "Arial";
+  margin-top: 20px;
+}
+
+.btn-submit:hover {
+  background-color: #a16500 !important;
+  transform: translateY(-2px);
 }
