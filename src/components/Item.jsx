@@ -9,9 +9,9 @@ function Item({ item }) {
   return (
     <Col lg={3} md={6} className="mb-4">
       <Card>
-        <Card.Img variant="top" src={item.thumbnail} />
+        <Card.Img variant="top" src={item.image} />
         <Card.Body>
-          <Card.Title className="item-title">{item.title}</Card.Title>
+          <Card.Title className="item-title">{item.name}</Card.Title>
           <Card.Text className="item-category">{item.category}</Card.Text>
           <Button
             className="item-button"

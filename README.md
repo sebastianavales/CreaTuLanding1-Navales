@@ -1,12 +1,86 @@
-# React + Vite
+# 🛒 Tienda Variedades
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación **E-commerce** desarrollada en **React**, que permite a los usuarios explorar productos, filtrarlos por categorías, visualizar sus detalles, agregarlos al carrito y finalizar la compra.  
+Toda la información de productos y órdenes se gestiona mediante **Firebase Firestore**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Funcionalidades principales
 
-## Expanding the ESLint configuration
+- **Visualización general de productos** en la página de inicio.  
+- **Filtrado de productos por categoría** desde la barra de navegación.  
+- **Detalle individual de cada producto**, con descripción, precio y opción de agregar al carrito.  
+- **Gestión del carrito de compras**, con cálculo de totales.  
+- **Finalización de la compra**, generando una orden que se almacena en **Firestore**.  
+- **Persistencia de datos** entre sesiones mediante la base de datos en la nube.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🧱 Tecnologías utilizadas
+
+| Dependencia | Versión | Descripción | Documentación |
+|--------------|----------|--------------|----------------|
+| **React** | ^19.1.1 | Librería principal para construir la interfaz de usuario. | [React Docs](https://react.dev) |
+| **React DOM** | ^19.1.1 | Renderizado de componentes React en el DOM. | [React DOM Docs](https://react.dev/reference/react-dom) |
+| **React Router** | ^7.9.1 | Manejo de rutas y navegación entre vistas. | [React Router Docs](https://reactrouter.com/en/main) |
+| **Bootstrap** | ^5.3.8 | Framework CSS para diseño y estilos responsivos. | [Bootstrap Docs](https://getbootstrap.com/docs/5.3/getting-started/introduction/) |
+| **React Bootstrap** | ^2.10.10 | Componentes de Bootstrap adaptados para React. | [React Bootstrap Docs](https://react-bootstrap.netlify.app/docs/getting-started/introduction) |
+| **Firebase** | ^12.3.0 | Backend para la gestión de base de datos (Firestore) y almacenamiento de órdenes. | [Firebase Docs](https://firebase.google.com/docs) |
+
+---
+
+## 🗂️ Estructura del proyecto
+
+```
+Tienda_Variedades/
+├── public/
+│ ├── fonts/
+│ │ ├── Berlin Sans FB Demi Bold.ttf
+│ │ ├── Century Gothic Regular.ttf
+│ │ └── ITC Eras Medium.otf
+│ └── images/
+│ ├── carrito-de-compras.png
+│ └── tienda.ico
+├── src/
+│ ├── assets/
+│ │ └── react.svg
+│ ├── components/
+│ │ ├── CartContainer.jsx
+│ │ ├── CartWidget.jsx
+│ │ ├── Checkout.jsx
+│ │ ├── Counter.jsx
+│ │ ├── Item.jsx
+│ │ ├── ItemDetail.jsx
+│ │ ├── ItemDetailContainer.jsx
+│ │ ├── ItemList.jsx
+│ │ ├── ItemListContainer.jsx
+│ │ ├── NavBar.jsx
+│ │ └── NavBarContainer.jsx
+│ ├── context/
+│ │ ├── CartContext.js
+│ │ └── CartProvider.jsx
+│ ├── firebase/
+│ │ ├── config.js
+│ │ └── db.js
+│ ├── hoc/
+│ │ └── WithLoading.jsx
+│ ├── App.css
+│ ├── App.jsx
+│ ├── index.css
+│ └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
+```
+
+---
+
+## 👨‍💻 Autor
+
+- Desarrollado por Sebastian Navales Parra
+- 📧 Contacto: sebastian.navalesp@gmail.com
+- 🌐 Portafolio: [Repositorio GitHub](https://github.com/sebastianavales)

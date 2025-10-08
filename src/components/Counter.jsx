@@ -1,11 +1,16 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { CartContext } from "../context/CartContext";
 import { Button } from "react-bootstrap";
 
-function Counter() {
+function Counter({ item }) {
   const [count, setCount] = useState(0);
+  const { addToCart } = useContext(CartContext)
 
   const handleAdd = () => setCount(count + 1);
   const handleSub = () => setCount(count - 1);
+  const handleAddToCart = () => {
+    addToCart({...item, count})
+  }
 
   return (
     <div className="counter-container">
@@ -14,6 +19,7 @@ function Counter() {
           variant="outline-secondary"
           onClick={handleSub}
           className="btn-counter"
+          disabled={count === 0}
         >
           -
         </Button>
@@ -26,7 +32,7 @@ function Counter() {
           +
         </Button>
       </div>
-      <Button className="btn-add-cart">Añadir al carrito</Button>
+      <Button onClick={handleAddToCart} className="btn-add-cart">Añadir al carrito</Button>
     </div>
   );
 }
