@@ -7,15 +7,15 @@ function Item({ item }) {
   const navigate = useNavigate();
 
   return (
-    <Col lg={3} md={6} className="mb-4">
-      <Card>
-        <Card.Img variant="top" src={item.image} />
-        <Card.Body>
+    <Col lg={3} md={6} className="mb-4 d-flex">
+      <Card className="w-100 h-100 d-flex flex-column">
+        <Card.Img variant="top" src={item.image} style={{ objectFit: "contain", height: "300px" }}/>
+        <Card.Body className="d-flex flex-column justify-content-between">
           <Card.Title className="item-title">{item.name}</Card.Title>
           <Card.Text className="item-title  fs-6">${item.price}</Card.Text>
           <Card.Text className="item-category">{item.category}</Card.Text>
           <Button
-            className="item-button"
+            className="item-button mt-auto"
             onClick={() => navigate(`/item/${item.id}`)}
             variant="primary"
           >

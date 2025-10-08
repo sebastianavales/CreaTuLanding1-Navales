@@ -5,8 +5,7 @@ import ListGroup from "react-bootstrap/ListGroup";
 import Button from "react-bootstrap/Button";
 
 function CartContainer() {
-  const { cart, getTotal, deleteItem, aumentarCantidad, disminuirCantidad } =
-    useContext(CartContext);
+  const { cart, getTotal, deleteItem, aumentarCantidad, disminuirCantidad, clearCart } = useContext(CartContext);
 
   const total = getTotal();
   const navigate = useNavigate();
@@ -16,6 +15,7 @@ function CartContainer() {
       <div className="d-flex flex-column justify-content-center align-items-center vh-100 mensaje-carrito">
         <p>No tienes productos en el carrito.</p>
         <p>😢</p>
+        <Button className="boton-carrito-2 mt-4" onClick={() => navigate("/")}>Seguir comprando</Button>
       </div>
     );
   }
@@ -39,7 +39,7 @@ function CartContainer() {
           </ListGroup.Item>
         ))}
       </ListGroup>
-
+      <Button className="boton-vaciar mt-4" variant="outline-danger" onClick={clearCart}>Vaciar carrito 🧹</Button>
       <h4 className="total-carrito mt-4">Total de tu pedido: ${total}</h4>
       <Button className="boton-carrito mt-4" onClick={() => navigate("/checkout")}>Finalizar compra</Button>
       <Button className="boton-carrito-2 mt-4" onClick={() => navigate("/")}>Seguir comprando</Button>
